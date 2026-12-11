@@ -11,7 +11,7 @@ Context that the code alone doesn't tell you. `CLAUDE.md` has the working rules;
 
 ## Where the cards come from
 
-- **The teacher's lesson log**, a Google Doc that Erik has view access to. Its ID is in the project instructions, not here, because the repo is public. Each lesson is a date heading followed by revision exercises, links and a SLOVÍČKA (vocabulary) list. Cards have been added from every lesson **up to and including 5. listopadu 2026**.
+- **The teacher's lesson log**, a Google Doc that Erik has view access to. Its ID is in the project instructions, not here, because the repo is public. Each lesson is a date heading followed by revision exercises, links and a SLOVÍČKA (vocabulary) list. Cards have been added from every lesson **up to and including 7. prosince 2026**.
   - Read the text with the Google Drive connector's `read_file_content`. It returns plain text, but images become blank lines.
   - Don't use the Google Docs connector's `read_doc`: it returns huge formatting JSON and cuts off after the first page.
   - **Images** hold most of the textbook pages and homework. The connector refuses to export files over ~10 MB, and the doc is ~50 MB. What worked:
