@@ -17,7 +17,7 @@ const DECKS = [
  {id:"slov2", name:"Slovíčka II", sub:"21. října – 5. listopadu", cards:[
   ["odtud","from here","Hotel je pět minut odtud."],["nějaký","some, any (a … )","nějaký hotel · nějaká restaurace · nějaké kino"],["Je tady nějaký hotel?","Is there a hotel here?"],["někde","somewhere","Je tady někde blízko nádraží?"],["bohužel","unfortunately","Ne, bohužel nevím."],["ten vchod","entrance","Tam je vchod."],["Hledám…","I'm looking for…","hledat + 4th case: obchod, školu, restauraci"],["Musíte jet jedničkou.","You have to take the number one (bus/tram).","jednička = number one"],["tohle","this (one)","tenhle čaj · tahle kočka · tohle jméno · tyhle papíry"],["ta krabice","box","Krabice je vedle králíka."],["ten králík","rabbit"],["ta pravda","truth","To je pravda. = That's true."],["ti lidé","people","spoken: lidi"],["jen","only","= jenom · Tak už jen česky."],["nad","above","Háček je nad c."],["ten háček","háček (ˇ)","č, š, ž, ř… · ta čárka = the accent ´"],["ta čárka","čárka (´), comma","á, é, í… · ten háček = ˇ"],["lomeno","slash (in addresses)","Slezská 126/6 = sto dvacet šest lomeno šest"],["programovat","to program","Umím programovat."],["blízko mě","near me"],["spát","to sleep","O víkendu jsem spal hodně."],["ta obec","municipality, village or town"],["ta země","country","Česká republika"],["mnoho","a lot, many","= hodně"],["Mám hotovo.","I'm done."],["Je mi čtyřicet.","I'm forty (years old).","Je mi… = I am … years old"],["Můj e-mail je…","My email is…"],["poslouchat","to listen","poslouchám · oni poslouchají"],["znamenat","to mean","Co to znamená? · oni znamenají"],["odpovídat","to answer","odpovídám · oni odpovídají"],["říkat","to say","Co říkáte? · oni říkají"],["Ptejte se a odpovídejte.","Ask and answer."],["stejný","same","To je stejné."],["Mimo provoz!","Out of order!","Metro je mimo provoz."],["zrušit","to cancel","Let je zrušen pro špatné počasí. · Musím zrušit lekci."],["potom","then, afterwards","= pak"],["ta kancelář","office","kde? → v kanceláři"],["Fotím špatně.","I'm bad at taking photos."],["ten číšník","waiter"],["to kafe","coffee","= ta káva"],["ta univerzita","university"],["ta lekce","lesson"],["ten den","day","Dobrý den!"],["ten večer","evening","Dobrý večer!"],["ta noc","night","Dobrou noc!"],["to ráno","morning","Dobré ráno!"],["to Česko","Czechia","= Česká republika"],["Líbí se mi tady.","I like it here.","Líbí se mi Praha. · Nelíbí se mi to."],["Chutná mi pivo.","I like the beer (taste).","chutnat = to taste good"],["Nechutnají mi knedlíky.","I don't like dumplings.","plural: chutnají"],["Jsem rád, že jsem tady.","I'm glad to be here.","woman: ráda · plural: rádi"],["ten knedlík","dumpling"],["ten hluk","noise","Je tam hluk."],["Všechno je blízko.","Everything is close."],["docela","quite, fairly","docela dobrá restaurace"],["vzadu","at the back, behind","Vzadu je park."],["ten park","park"],["ta firma","company, firm","kde? → ve firmě"],["sympatický","nice, likeable","Je moc sympatický."],["hezký","nice, pretty","Můj dům je hezký."],["starý","old","x nový = new"],["nový","new","x starý = old"],["moderní","modern","x historický = historic"],["historický","historic","x moderní = modern"]
  ]},
- {id:"slov3", name:"Slovíčka III", sub:"9. listopadu – 7. prosince", cards:[
+ {id:"slov3", name:"Slovíčka III", sub:"9. listopadu – 10. prosince", cards:[
   ["ta paní","lady; Mrs","paní Svobodová · paní učitelka"],["už","already","x ještě = still, yet · Už umím česky."],["běhat","to run, to jog","Včera jsem běhal."],["plavat","to swim"],
   ["Šel jsem na koncert.","I went to a concert. (man, on foot)","jít → šel jsem · woman: šla jsem · jet → jel jsem"],["Jel jsem do Brna.","I went to Brno. (man, by vehicle)","jet → jel jsem · woman: jela jsem · jít → šel jsem"],
   ["v pondělí","on Monday","V pondělí jsem šel na koncert."],["v úterý","on Tuesday","V úterý jsem hrál stolní hry."],
@@ -33,10 +33,17 @@ const DECKS = [
   ["ty noviny","newspaper","always plural, so it takes ty"],["ten časopis","magazine"],["objednat","to order","Chcete si objednat?"],["dostat","to get, to receive"],["ta chyba","mistake","To je chyba!"],
   ["černý","black","x červený = red"],["červený","red","x černý = black"],
   ["Opakujte.","Repeat. (instruction)"],["Poslouchejte.","Listen. (instruction)"],["Čtěte.","Read. (instruction)"],["Pište.","Write. (instruction)"],["Doplňte.","Fill in. (instruction)"],["Spojte.","Match. (instruction)"],
-  ["ta strana","page","strana osm = page 8"],["to cvičení","exercise","cvičení devět = exercise 9"]
+  ["ta strana","page","strana osm = page 8"],["to cvičení","exercise","cvičení devět = exercise 9"],
+  ["ta rodina","family","ti rodiče = parents"],["ti rodiče","parents","máma, táta · u rodičů = at my parents'"],["ta babička","grandmother","u babičky = at grandma's"],
+  ["dívat se","to watch, to look","Dívá se na fotbal."],["hrát","to play","on hraje"],["znát","to know (a person, a place)","Znám Prahu. · vědět = to know (a fact)"],["Chci…","I want…","Chci kávu. · chtít = to want"],
+  ["ta zdravotní sestra","nurse","= sestřička"],["ten dárek","gift, present","dostat dárek = to get a present"],["ty narozeniny","birthday","always plural, so it takes ty"],
+  ["naposledy","last time, most recently","Co jste naposledy dostal?"],["v létě","in summer","x v zimě = in winter"],["v zimě","in winter","x v létě = in summer"],["dvakrát za rok","twice a year","jednou za týden = once a week"],
+  ["ta nálada","mood","Mají dobrou náladu?"],["připít si","to toast, to drink to","říkají Na zdraví!"],["na obědě","at lunch","po obědě = after lunch"],
+  ["Nechutná jim to jídlo.","They don't like the food.","mi, ti, mu, jí, nám, vám, jim"],
+  ["v obchodě","in a shop","v + most places: ve vlaku, v kostele, v nemocnici"],["na nádraží","at the station","na + some places: na náměstí, na parkovišti"]
  ]},
- {id:"jidlo", name:"Jídlo", sub:"30. listopadu – 7. prosince · jídlo a restaurace", cards:[
-  ["ta večeře","dinner","ten oběd = lunch"],["to jablko","apple","ta jablka = apples"],["ten květák","cauliflower"],["ta cibule","onion"],["to ovoce","fruit"],
+ {id:"jidlo", name:"Jídlo", sub:"30. listopadu – 10. prosince · jídlo a restaurace", cards:[
+  ["ta večeře","dinner","ten oběd = lunch"],["to jablko","apple","ta jablka = apples"],["ten květák","cauliflower"],["ta brokolice","broccoli"],["ta cibule","onion"],["to ovoce","fruit"],
   ["ten vývar","broth, clear soup","zeleninový / kuřecí vývar"],["ta polévka","soup","čočková polévka = lentil soup"],["ty plněné knedlíky","stuffed dumplings"],["ta bábovka","bundt cake"],
   ["ta turecká káva","Turkish coffee","= turek"],["to vepřové na houbách","pork with mushrooms","ty houby = mushrooms"],["to maso","meat","Nejím maso. = I don't eat meat."],["to mléko","milk"],
   ["ten smažený sýr","fried cheese","ten sýr = cheese · smažené kuře = fried chicken"],["ty hranolky","chips, fries","always plural, so it takes ty"],["to pití","drink, drinks","k pití = to drink"],
@@ -202,4 +209,7 @@ const RELATED = [
  ["většina","většinou"],
  ["černý","červený"],
  ["Mám velkou žízeň.","Mám velký hlad."],
+ ["v létě","v zimě"],
+ ["ta rodina","ti rodiče"],
+ ["v obchodě","na nádraží"],
 ];
