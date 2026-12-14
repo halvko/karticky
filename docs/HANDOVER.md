@@ -46,12 +46,12 @@ Context that the code alone doesn't tell you. `CLAUDE.md` has the working rules;
 
 ### 1. Pull requests with CI and a review bot (suggested first)
 
-Today every change is pushed straight to `main` and deployed. Proposal:
+Done: `.github/workflows/pr.yml` runs the tests on every PR. A PR from a branch of this repo, opened by `halvko`, not a draft, that changes only `decks.js` (modified in place), passes the tests and passes `.github/scripts/deck-check.mjs` is merged and deployed without review. The checker (run from `main`, so a PR can't loosen it) rejects anything that isn't pure data, a malformed card, and any change to the Czech side of an existing card, since that resets its progress; it comments on the PR saying why. Everything else waits for Erik.
 
-- Split the workflow: a `test` job on `push` and `pull_request`, and a `deploy` job that `needs: test` and runs only on `main`.
-- Turn on branch protection for `main`: require the test check and a PR.
-- Add a review bot on PRs. One option is Claude Code's GitHub integration: install the Claude GitHub app on `halvko/karticky` and add the action with an API key secret. This needs Erik, because it means installing an app and adding a secret.
-- Agents then work on branches, open PRs with screenshots of UI changes, and Erik merges from his phone.
+Still open:
+
+- Branch protection for `main` (require the test check and a PR). Agents currently still could push to `main` directly.
+- A review bot on PRs, such as Claude Code's GitHub integration. This needs Erik, because it means installing an app and adding a secret.
 
 ### 2. Gamification: variety and surprise, so practice needs less willpower
 
