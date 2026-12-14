@@ -1,0 +1,88 @@
+name: PR checks
+# Runs the tests on every pull request. A PR that changes nothing but decks.js, passes the tests
+# and passes .github/scripts/deck-check.mjs is merged and deployed without review.
+# Everything else waits for Erik.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 build.py
+      - name: Test
+        # same as pages.yml: playwright-core drives the runner's preinstalled Chrome
+        run: |
+          npm ci --no-audit --no-fund
+          node --test tests/*.test.js
+          node tests/e2e.mjs
+        env:
+          CI: true
+
+  automerge:
+    needs: test
+    # Only non-draft PRs from a branch of this repo, opened by the repo owner (Erik, or an agent acting for him)
+    if: >-
+      !github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # merge
+      pull-requests: write  # comment
+      actions: write        # start the deploy
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      # The checker comes from main, not from the PR, so a PR can't loosen its own check.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          path: head
+      - name: Only decks.js changed?
+        id: files
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" \
+            --jq '.[] | "\(.status) \(.filename) \(.previous_filename // "")"' > files.txt
+          cat files.txt
+          # exactly one entry: decks.js, modified in place (not added, removed or renamed)
+          if [ "$(cat files.txt)" = "modified decks.js " ]; then
+            echo "deck_only=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Not a deck-only PR: it waits for review." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Check decks.js
+        id: check
+        if: steps.files.outputs.deck_only == 'true'
+        run: |
+          if node base/.github/scripts/deck-check.mjs base/decks.js head/decks.js > check.txt; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            { echo "Not merged automatically, this PR waits for review:"; echo; cat check.txt; } > comment.md
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@comment.md > /dev/null
+            cat comment.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          cat check.txt
+      - name: Merge and deploy
+        if: steps.check.outputs.ok == 'true'
+        run: |
+          # sha pins the merge to the commit that was tested; it fails if the branch moved since
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" \
+            -f sha="$HEAD_SHA" -f merge_method=merge \
+            -f commit_title="Merge pull request #$PR (deck-only, auto-merged)"
+          # A merge made with the workflow token doesn't trigger push workflows, so start the deploy by hand
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+          echo "Merged and deploy started." >> "$GITHUB_STEP_SUMMARY"

@@ -33,7 +33,7 @@ Add cards to an existing deck or a new deck object in `decks.js`, commit, push. 
 
 Service workers need HTTPS.
 
-**GitHub Pages (set up):** push to `main`; `.github/workflows/pages.yml` builds and deploys. In the repo settings set Pages → Source to "GitHub Actions". For a custom domain, add it under Pages → Custom domain and point a `CNAME` record at `<user>.github.io`.
+**GitHub Pages (set up):** push to `main`; `.github/workflows/pages.yml` builds and deploys. `.github/workflows/pr.yml` tests every PR and auto-merges deck-only ones (see `docs/HANDOVER.md`). In the repo settings set Pages → Source to "GitHub Actions". For a custom domain, add it under Pages → Custom domain and point a `CNAME` record at `<user>.github.io`.
 
 **S3:** a bare S3 website endpoint is HTTP only, so it needs CloudFront in front with an ACM certificate for the domain.
 

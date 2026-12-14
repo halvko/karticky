@@ -6,7 +6,7 @@ Czech flashcards for one learner (Erik, A1), built from his teacher's lesson not
 
 - `npm ci && npm test` builds `dist/`, runs the unit tests (`tests/srs.test.js`) and the headless-browser test (`tests/e2e.mjs`). If Chromium doesn't launch because its version differs from what `playwright-core` expects, run with `CHROME_PATH=/path/to/chrome`.
 - Always test the built `dist/`, never the source: `sw.js` is a template (`__VERSION__`, `__FILES__`) and `index.html` has a `__COMMIT__` placeholder.
-- Pushing to `main` deploys (`.github/workflows/pages.yml` runs the tests first). Confirm a deploy by checking that the footer of the live page shows the new short commit hash.
+- Pushing to `main` deploys (`.github/workflows/pages.yml` runs the tests first). Work on a branch and open a PR: one that changes only `decks.js` and keeps every existing card's Czech text is auto-merged and deployed once tests pass (`.github/workflows/pr.yml`); anything else waits for Erik. Confirm a deploy by checking that the footer of the live page shows the new short commit hash.
 - Check every UI change with screenshots at phone size (390 px wide, heights 640, 694 and 763 px), in both light and dark mode. Erik notices layout shifts.
 - Keep explanations to Erik short; give trade-offs briefly. He is an experienced engineer.
 
