@@ -53,6 +53,11 @@ const DECKS = [
   ["Ještě moment, prosím.","Just a moment, please."],["levný","cheap","České pivo je levné."],["Nemáme štěstí.","We're out of luck.","to štěstí = luck"],
   ["Zaplatíme!","We'd like to pay!","Zaplatím. = I'll pay."],["Dohromady, nebo zvlášť?","Together or separately?"],["Hotově, nebo kartou?","Cash or card?"]
  ]},
+ {id:"moje", name:"Moje slovíčka", sub:"14. prosince · z běžného života", cards:[
+  ["ta palačinka","pancake (thin, crêpe-style)","ty palačinky = pancakes · Mám chuť na palačinky s banány."],["ta šlehačka","whipped cream","se šlehačkou = with whipped cream · šlehačka ve spreji = spray cream"],["ta skořice","cinnamon","se skořicí = with cinnamon"],
+  ["vytvořit","to create, to make (a document)","Můžeš vytvořit dokument?"],["umět","to know how to, can (a skill)","umím · past: uměl / uměla (m / f) · Chci, aby to uměl načíst."],["to učení","learning, studying (noun)","učit se = to learn · pro učení češtiny"],
+  ["která","which, that, who (relative; feminine, or neuter plural)","ten, který · ta, která · ty, které · Slova, která neznám."],["aby","so that, (in order) to","Chci, aby to fungovalo."],["když","when, whenever; if (not a question)","x Kdy? = When? (question) · když mám čas"]
+ ]},
  {id:"ukol1", name:"Domácí úkol", sub:"15. října · pozdravy, jídlo, lidé", cards:[
   ["Dobré ráno!","Good morning!"],["Dobrý večer!","Good evening!"],["Dobrou noc!","Good night!"],
   ["Čau, jak to jde?","Hi, how's it going?","čau = ahoj"],["Tak hezký den!","Have a nice day, then!"],["Tak jo!","OK then! Alright!"],["To jo.","Yeah, true."],
