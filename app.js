@@ -1,9 +1,10 @@
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const $=id=>document.getElementById(id);
+DECKS.push(DRILL.deck); // generated drill (drill.js): one card per preposition, practised one way only
 const GROUP=Object.fromEntries(RELATED.flatMap((g,i)=>g.map(cz=>[cz,"group"+i])));
 const ALL=DECKS.flatMap(d=>d.cards.map(([cz,en,note])=>({id:d.id+"|"+cz,group:GROUP[cz],deck:d,cz,en,note})));
 // Each card is practised in two directions, tracked separately: "r" = recognise (CZ → EN), "p" = produce (EN → CZ).
-const ITEMS=ALL.flatMap(c=>[{key:c.id+"#r",card:c,dir:"r"},{key:c.id+"#p",card:c,dir:"p"}]);
+const ITEMS=ALL.flatMap(c=>c.deck.drill?[{key:c.id+"#r",card:c,dir:"r"}]:[{key:c.id+"#r",card:c,dir:"r"},{key:c.id+"#p",card:c,dir:"p"}]);
 const BY=Object.fromEntries(ITEMS.map(it=>[it.key,it]));
 const MODES={mix:"Mix",r:"CZ → EN",p:"EN → CZ"};
 const SIZES=[10,20,40];
@@ -23,12 +24,12 @@ function save(){store.set("stats",stats);store.set("log",log);store.set("session
 function known(key){return !!stats[key]&&stats[key].s>=SRS.KNOWN}
 // In Mix, the EN → CZ side of a card unlocks once you recognise it reliably (CZ → EN known).
 function unlocked(c){return known(c.id+"#r")||!!stats[c.id+"#p"]}
-function pool(){return ITEMS.filter(it=>sel.includes(it.card.deck.id)&&(mode===it.dir||(mode==="mix"&&(it.dir==="r"||unlocked(it.card)))))}
+function pool(){return ITEMS.filter(it=>sel.includes(it.card.deck.id)&&(it.card.deck.drill||mode===it.dir||(mode==="mix"&&(it.dir==="r"||unlocked(it.card)))))}
 // New card sides started today, for the daily cap: the first review is logged today, and there is no history from before the log (migrated sides).
 function newToday(now){const d=SRS.day(now);return Object.entries(log).filter(([k,a])=>a.length&&stats[k]&&stats[k].n===a.length&&SRS.day(a[0][0]*6e4)===d).length}
 
 function newRound(){const now=Date.now(),r=SRS.buildRound(pool(),stats,{size,now,newToday:newToday(now)});
-  S={queue:r.queue,total:r.queue.length,done:0,missed:[],mode};flipped=false;history=[];disarmEnd();save();render()}
+  S={queue:r.queue,total:r.queue.length,done:0,missed:[],mode,seed:Math.random()};flipped=false;history=[];disarmEnd();save();render()}
 function endRound(){S=null;flipped=false;history=[];disarmEnd();save();render()}
 
 function answer(ok){if(!S||!flipped)return;
@@ -48,7 +49,7 @@ function renderChips(){
   $("decks").innerHTML="";
   DECKS.forEach(d=>{const b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed",sel.includes(d.id));
     const n=d.cards.length,kr=d.cards.filter(c=>known(d.id+"|"+c[0]+"#r")).length,kp=d.cards.filter(c=>known(d.id+"|"+c[0]+"#p")).length;
-    b.innerHTML=`${esc(d.name)}<small>${esc(d.sub)}</small><small>rozumím ${kr} · řeknu ${kp} / ${n}</small><span class="lvl"><i style="width:${(kr+kp)/(2*n)*100}%"></i></span>`;
+    b.innerHTML=`${esc(d.name)}<small>${esc(d.sub)}</small><small>${d.drill?`umím ${kr} / ${n}`:`rozumím ${kr} · řeknu ${kp} / ${n}`}</small><span class="lvl"><i style="width:${(d.drill?kr/n:(kr+kp)/(2*n))*100}%"></i></span>`;
     b.disabled=!!S;
     b.onclick=()=>{if(S)return;if(sel.includes(d.id)){sel=sel.filter(x=>x!==d.id)}else sel=[...sel,d.id];store.set("sel",sel);render()};
     $("decks").append(b)});
@@ -67,9 +68,9 @@ function render(){
     const now=Date.now(),today=SRS.day(now),p=pool(),kn=p.filter(it=>known(it.key)).length;
     const due=p.filter(it=>stats[it.key]&&stats[it.key].due<=today).length,tomorrow=p.filter(it=>stats[it.key]&&stats[it.key].due===today+1).length;
     const nw=Math.min(p.filter(it=>!stats[it.key]).length,Math.max(0,SRS.NEW_PER_DAY-newToday(now))),extra=!due&&!nw;
-    const cards=ALL.filter(c=>sel.includes(c.deck.id)),np=cards.filter(unlocked).length;
+    const cards=ALL.filter(c=>sel.includes(c.deck.id)&&!c.deck.drill),np=cards.filter(unlocked).length;
     const why=(extra?`Nothing due${tomorrow?` (${tomorrow} tomorrow)`:""}, so this is an extra round of your weakest cards. `:"")+
-      (mode==="mix"?`EN → CZ unlocks card by card, once you know the CZ → EN side. ${np} of ${cards.length} unlocked.`
+      (!cards.length?"Kombinace: say the preposition and the noun in the right case. It is practised one way, whatever the direction.":mode==="mix"?`EN → CZ unlocks card by card, once you know the CZ → EN side. ${np} of ${cards.length} unlocked.`
       :mode==="r"?"Only CZ → EN. Mix also practises saying the words in Czech.":"Only EN → CZ, including cards you haven't learned yet.");
     $("count").textContent=`${kn} / ${p.length} umím`;$("fill").style.width=(p.length?kn/p.length*100:0)+"%";
     if(!sel.length){card.innerHTML=`<div class="panel"><b>Vyberte balíček</b><span class="note">Pick one or more decks above to start a round.</span></div>`;return}
@@ -94,13 +95,23 @@ function render(){
     $("go").onclick=e=>{e.stopPropagation();newRound()};$("home").onclick=e=>{e.stopPropagation();endRound()};return;
   }
   $("actions").classList.toggle("off",!flipped);
-  const it=BY[S.queue[0]],c=it.card,cs=it.dir==="r";
-  const front=cs?c.cz:c.en, back=cs?c.en:c.cz;
+  const it=BY[S.queue[0]],c=it.card;
+  if(c.deck.drill){renderDrill(card,it);return}
+  const cs=it.dir==="r",front=cs?c.cz:c.en, back=cs?c.en:c.cz;
   card.innerHTML=`<span class="tag">${esc(c.deck.name)} · ${cs?"CZ → EN":"EN → CZ"}${stats[it.key]?"":" · nová"}</span><div class="front" lang="${cs?"cs":"en"}">${esc(front)}</div>`+
     (flipped?`<div class="back"><div class="answer" lang="${cs?"en":"cs"}">${esc(back)}</div>${c.note?`<div class="note">${esc(c.note)}</div>`:""}</div>`
             :`<div class="hint">${cs?"tap to flip":"say it in Czech out loud, then tap"}</div>`)+
     (canSpeak()&&(cs||flipped)?`<button class="say" id="say" type="button">▶ poslechnout</button>`:"");
   const sb=$("say");if(sb)sb.onclick=e=>{e.stopPropagation();speak(c.cz.replace(/___/g,""))};
+}
+// Kombinace: the noun is picked from the round's seed and position, so it stays put across re-renders, reloads and undo.
+function renderDrill(card,it){
+  const q=DRILL.make(DRILL.prep(it.card.cz),DRILL.rng([S.seed||0,S.done,S.queue.length,S.missed.length,it.key].join("|")));
+  card.innerHTML=`<span class="tag">${esc(it.card.deck.name)} · tvar${stats[it.key]?"":" · nová"}</span><div class="front" lang="cs">${esc(q.front)}</div>`+
+    (flipped?`<div class="back"><div class="answer" lang="cs">${esc(q.back)}</div><div class="note">${esc(q.kase)} · ${esc(q.en)}</div></div>`
+            :`<div class="hint">say the phrase out loud, then tap</div>`)+
+    (canSpeak()&&flipped?`<button class="say" id="say" type="button">▶ poslechnout</button>`:"");
+  const sb=$("say");if(sb)sb.onclick=e=>{e.stopPropagation();speak(q.back)};
 }
 // Backup: progress lives in this browser only, so export/import is the way to move it or keep a copy.
 function exportProgress(){

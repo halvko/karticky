@@ -113,6 +113,25 @@ try {
     assert.deepEqual(await ls("stats"), backup.stats);
   });
 
+  await check("a Kombinace round asks preposition + noun, keeps the noun through a flip and a reload, and schedules one side per preposition", async () => {
+    await page.evaluate(() => localStorage.setItem("sel", JSON.stringify(["kombinace"])));
+    await page.reload();
+    await page.locator("#go").click();
+    const front = await page.locator("#card .front").innerText();
+    assert.match(front, /^\S+ \+ /);
+    await page.reload();
+    assert.equal(await page.locator("#card .front").innerText(), front); // same question after a reload
+    await page.locator("#card").click();
+    assert.equal(await page.locator("#card .front").innerText(), front); // and after the flip
+    assert.match(await page.locator("#card .note").innerText(), /^(lokál|instrumentál) · /);
+    await page.locator("#know").click();
+    const st = await ls("stats"), keys = Object.keys(st).filter(k => k.startsWith("kombinace|"));
+    assert.equal(keys.length, 1);
+    assert.match(keys[0], /^kombinace\|\S+ \+ …#r$/);
+    await page.locator("#end").click(); await page.locator("#end").click();
+    await page.evaluate(() => localStorage.setItem("sel", JSON.stringify(["l2"])));
+  });
+
   await check("works offline after the service worker takes over", async () => {
     await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 10000 }).catch(async () => { await page.reload(); await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 10000 }); });
     await context.setOffline(true);

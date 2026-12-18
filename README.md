@@ -7,6 +7,7 @@ Czech flashcards built from my lesson notes. A static, offline-first PWA: no bui
 | File | What it is |
 | --- | --- |
 | `decks.js` | The cards. `[Czech, English, optional note]` per card, grouped into decks. |
+| `drill.js` | Kombinace: a preposition + a random noun, answered with the right case (`v + ta škola` → `ve škole`). Nouns and their forms live here; one card per preposition in the scheduler. |
 | `app.js` | UI, rounds, undo, storage, export/import. |
 | `srs.js` | Scheduler (FSRS) and round building. Pure functions, also loaded by the tests. |
 | `tests/` | `srs.test.js` (Node, no deps) and `e2e.mjs` (headless Chromium against `dist/`). |

@@ -232,8 +232,10 @@ const RELATED = [
  ["ta rodina","ti rodiče"],
  ["v obchodě","na nádraží"],
  ["ten lokál","ten instrumentál","ten pád"],
- ["nad","nad + ?","pod + ?","nad řekou","pod mostem"],
- ["před + ?","za + ?","před domem","za domem"],
+ ["nad","nad + ?","pod + ?","nad + …","pod + …","nad řekou","pod mostem"],
+ ["před + ?","za + ?","před + …","za + …","před domem","za domem"],
+ // the Kombinace drill (drill.js) practises the same rule as each preposition card in Pády
+ ["v + ?","v + …"],["na + ?","na + …"],["o + ?","o + …"],["po + ?","po + …"],["mezi + ?","mezi + …"],
  ["na řece","o řece","Vidím řeku."],
  ["v ruce","v Americe"],
 ];
