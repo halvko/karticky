@@ -57,9 +57,9 @@ const DECKS = [
   ["ta palačinka","pancake (thin, crêpe-style)","ty palačinky = pancakes · Mám chuť na palačinky s banány."],["ta šlehačka","whipped cream","se šlehačkou = with whipped cream · šlehačka ve spreji = spray cream"],["ta skořice","cinnamon","se skořicí = with cinnamon"],
   ["vytvořit","to create, to make (a document)","Můžeš vytvořit dokument?"],["umět","to know how to, can (a skill)","umím · past: uměl / uměla (m / f) · Chci, aby to uměl načíst."],["to učení","learning, studying (noun)","učit se = to learn · pro učení češtiny"],
   ["která","which, that, who (relative; feminine, or neuter plural)","ten, který · ta, která · ty, které · Slova, která neznám."],["aby","so that, (in order) to","Chci, aby to fungovalo."],["když","when, whenever; if (not a question)","x Kdy? = When? (question) · když mám čas"],
-  ["Myslel jsem…","I thought… (man)","woman: myslela jsem · myslet = to think · Myslel jsem, že…"],["Jak se to řekne česky?","How do you say that in Czech?"]
+  ["Myslel jsem…","I thought… (man)","woman: myslela jsem · myslet = to think · Myslel jsem, že…"],["Jak se to řekne česky?","How do you say that in Czech?"],["Chci se to naučit.","I want to learn it.","naučit se = to learn (fully) · Chci se naučit česky."]
  ]},
- {id:"pady", name:"Pády", sub:"18. prosince · předložky + lokál, instrumentál", cards:[
+ {id:"pady", name:"Pády", sub:"18. prosince · předložky + lokál, instrumentál · víc, mnoho", cards:[
   ["ten pád","(grammatical) case","první pád, druhý pád… · lokál = šestý pád · instrumentál = sedmý pád"],
   ["ten lokál","locative (6th case)","šestý pád · v, na, o, po, při + lokál · na řece"],["ten instrumentál","instrumental (7th case)","sedmý pád · nad, pod, před, za, mezi + instrumentál · nad řekou"],
   ["v + ?","in (+ locative)","v Praze, ve škole, v ruce · kam? → do + genitive: do školy"],["na + ?","on, at (+ locative)","kde? na řece, na náměstí · kam? na + accusative: na poštu"],
@@ -70,7 +70,11 @@ const DECKS = [
   ["Vidím řeku.","I see the river.","accusative (4th case): ta řeka → řeku"],
   ["v ruce","in (my) hand","lokál: ta ruka → v ruce · k → c, like na řece"],["v Americe","in America","lokál: ta Amerika → v Americe · k → c"],
   ["pod mostem","under the bridge","instrumentál: ten most → mostem"],["před domem","in front of the house","instrumentál: ten dům → domem"],
-  ["za domem","behind the house (kde?)","instrumentál · kam? za dům"],["mezi bankou a poštou","between the bank and the post office","instrumentál: -a → -ou"]
+  ["za domem","behind the house (kde?)","instrumentál · kam? za dům"],["mezi bankou a poštou","between the bank and the post office","instrumentál: -a → -ou"],
+  ["víc + ?","more (+ genitive plural)","víc kombinací, víc lidí · after a preposition the case changes: s více kombinacemi"],["mnoho + ?","many, a lot of (+ genitive plural)","mnoho kombinací · after a preposition: s mnoha kombinacemi"],
+  ["ta kombinace","combination","ty kombinace = combinations"],
+  ["víc kombinací","more combinations","víc + genitive plural · = více kombinací"],["mnoho kombinací","many combinations","mnoho + genitive plural"],
+  ["s více kombinacemi","with more combinations","s + instrumentál · spoken: s víc kombinacemi"],["s mnoha kombinacemi","with many combinations","s + instrumentál: mnoho → mnoha"]
  ]},
  {id:"ukol1", name:"Domácí úkol", sub:"15. října · pozdravy, jídlo, lidé", cards:[
   ["Dobré ráno!","Good morning!"],["Dobrý večer!","Good evening!"],["Dobrou noc!","Good night!"],
@@ -238,4 +242,5 @@ const RELATED = [
  ["v + ?","v + …"],["na + ?","na + …"],["o + ?","o + …"],["po + ?","po + …"],["mezi + ?","mezi + …"],
  ["na řece","o řece","Vidím řeku."],
  ["v ruce","v Americe"],
+ ["víc + ?","mnoho + ?","víc kombinací","mnoho kombinací","s více kombinacemi","s mnoha kombinacemi"],
 ];
