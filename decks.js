@@ -53,10 +53,24 @@ const DECKS = [
   ["Ještě moment, prosím.","Just a moment, please."],["levný","cheap","České pivo je levné."],["Nemáme štěstí.","We're out of luck.","to štěstí = luck"],
   ["Zaplatíme!","We'd like to pay!","Zaplatím. = I'll pay."],["Dohromady, nebo zvlášť?","Together or separately?"],["Hotově, nebo kartou?","Cash or card?"]
  ]},
- {id:"moje", name:"Moje slovíčka", sub:"14. prosince · z běžného života", cards:[
+ {id:"moje", name:"Moje slovíčka", sub:"14.–18. prosince · z běžného života", cards:[
   ["ta palačinka","pancake (thin, crêpe-style)","ty palačinky = pancakes · Mám chuť na palačinky s banány."],["ta šlehačka","whipped cream","se šlehačkou = with whipped cream · šlehačka ve spreji = spray cream"],["ta skořice","cinnamon","se skořicí = with cinnamon"],
   ["vytvořit","to create, to make (a document)","Můžeš vytvořit dokument?"],["umět","to know how to, can (a skill)","umím · past: uměl / uměla (m / f) · Chci, aby to uměl načíst."],["to učení","learning, studying (noun)","učit se = to learn · pro učení češtiny"],
-  ["která","which, that, who (relative; feminine, or neuter plural)","ten, který · ta, která · ty, které · Slova, která neznám."],["aby","so that, (in order) to","Chci, aby to fungovalo."],["když","when, whenever; if (not a question)","x Kdy? = When? (question) · když mám čas"]
+  ["která","which, that, who (relative; feminine, or neuter plural)","ten, který · ta, která · ty, které · Slova, která neznám."],["aby","so that, (in order) to","Chci, aby to fungovalo."],["když","when, whenever; if (not a question)","x Kdy? = When? (question) · když mám čas"],
+  ["Myslel jsem…","I thought… (man)","woman: myslela jsem · myslet = to think · Myslel jsem, že…"],["Jak se to řekne česky?","How do you say that in Czech?"]
+ ]},
+ {id:"pady", name:"Pády", sub:"18. prosince · předložky + lokál, instrumentál", cards:[
+  ["ten pád","(grammatical) case","první pád, druhý pád… · lokál = šestý pád · instrumentál = sedmý pád"],
+  ["ten lokál","locative (6th case)","šestý pád · v, na, o, po, při + lokál · na řece"],["ten instrumentál","instrumental (7th case)","sedmý pád · nad, pod, před, za, mezi + instrumentál · nad řekou"],
+  ["v + ?","in (+ locative)","v Praze, ve škole, v ruce · kam? → do + genitive: do školy"],["na + ?","on, at (+ locative)","kde? na řece, na náměstí · kam? na + accusative: na poštu"],
+  ["o + ?","about (+ locative)","o řece, o škole · mluvit o…"],["po + ?","after; around (+ locative)","po obědě · po městě = around the town"],["při + ?","during, while (+ locative)","při práci = while working"],
+  ["nad + ?","above (+ instrumental)","kde? nad řekou, nad městem"],["pod + ?","under, below (+ instrumental)","kde? pod mostem, pod stolem"],["před + ?","in front of; before (+ instrumental)","před domem · před obědem"],
+  ["za + ?","behind (+ instrumental)","kde? za domem · kam? za + accusative: za dům"],["mezi + ?","between (+ instrumental)","mezi bankou a poštou"],
+  ["na řece","on the river (kde?)","lokál: ta řeka → na řece · k → c before -e"],["o řece","about the river","lokál: k → c before -e"],
+  ["Vidím řeku.","I see the river.","accusative (4th case): ta řeka → řeku"],
+  ["v ruce","in (my) hand","lokál: ta ruka → v ruce · k → c, like na řece"],["v Americe","in America","lokál: ta Amerika → v Americe · k → c"],
+  ["pod mostem","under the bridge","instrumentál: ten most → mostem"],["před domem","in front of the house","instrumentál: ten dům → domem"],
+  ["za domem","behind the house (kde?)","instrumentál · kam? za dům"],["mezi bankou a poštou","between the bank and the post office","instrumentál: -a → -ou"]
  ]},
  {id:"ukol1", name:"Domácí úkol", sub:"15. října · pozdravy, jídlo, lidé", cards:[
   ["Dobré ráno!","Good morning!"],["Dobrý večer!","Good evening!"],["Dobrou noc!","Good night!"],
@@ -84,7 +98,7 @@ const DECKS = [
  {id:"l2", name:"Lekce 2", sub:"30. září · kde je…?", cards:[
   ["vlevo","on the left (kde?)","kde? = where · kam? = where to: doleva"],["vpravo","on the right (kde?)","kam? → doprava"],
   ["nahoře","at the top, up there (kde?)","kam? → nahoru"],["dole","at the bottom, down there (kde?)","kam? → dolů"],
-  ["uprostřed","in the middle"],["vedle banky","next to the bank","vedle + genitive"],["nad řekou","above the river","nad městem = above the town"],
+  ["uprostřed","in the middle"],["vedle banky","next to the bank","vedle + genitive"],["nad řekou","above the river","instrumentál: ta řeka → řekou · nad městem = above the town"],
   ["rovně","straight ahead"],["doprava","to the right (kam?)","kde? → vpravo"],["doleva","to the left (kam?)","kde? → vlevo"],["daleko","far"],["blízko","near, close"],["pěšky","on foot"],
   ["Prosím vás, kde je hotel Hilton?","Excuse me, where is the Hilton hotel?"],
   ["Nevíte, kde je metro?","Do you know where the metro is?","lit. “you don't know…” – the polite way to ask"],
@@ -113,7 +127,7 @@ const DECKS = [
   ["ta restaurace","restaurant","kde? → v restauraci · Oni nejsou v restauraci."],["ta banka","bank","kde? → v bance"],
   ["ta nemocnice","hospital","kde? → v nemocnici"],["to metro","metro, underground","kde? → v metru · metrem = by metro"],
   ["to náměstí","(town) square","kde? → na náměstí"],["ta zastávka","stop (bus, tram)"],["to nádraží","station (train, bus)"],
-  ["ta vesnice","village","Bydlí na vesnici."],["ten kostel","church","Kostel je vedle zastávky."],["ta řeka","river"],["ta socha","statue"],
+  ["ta vesnice","village","Bydlí na vesnici."],["ten kostel","church","Kostel je vedle zastávky."],["ta řeka","river","na řece, o řece (lokál) · Vidím řeku. · nad řekou (instrumentál)"],["ta socha","statue"],
   ["ten penzion","guesthouse","Budu bydlet v penzionu."],["hledat","to look for","Turistka hledá hotel."],
   ["poprvé","for the first time","Jedu do Koreje poprvé."],["Letím v deset ráno.","I'm flying at ten in the morning."],
   ["Dnes jdu na jógu.","Today I'm going to yoga."],["Každý týden chodím na jógu.","I go to yoga every week.","jdu = once / now, chodím = regularly"],
@@ -217,4 +231,9 @@ const RELATED = [
  ["v létě","v zimě"],
  ["ta rodina","ti rodiče"],
  ["v obchodě","na nádraží"],
+ ["ten lokál","ten instrumentál","ten pád"],
+ ["nad","nad + ?","pod + ?","nad řekou","pod mostem"],
+ ["před + ?","za + ?","před domem","za domem"],
+ ["na řece","o řece","Vidím řeku."],
+ ["v ruce","v Americe"],
 ];
