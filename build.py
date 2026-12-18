@@ -10,7 +10,7 @@ import hashlib, json, os, pathlib, shutil, subprocess
 
 ROOT = pathlib.Path(__file__).parent
 DIST = ROOT / "dist"
-APP = ["index.html", "style.css", "app.js", "srs.js", "decks.js", "manifest.webmanifest"]
+APP = ["index.html", "style.css", "app.js", "srs.js", "sentences.js", "vety.js", "decks.js", "manifest.webmanifest"]
 DIRS = ["fonts", "icons"]
 
 def commit():
