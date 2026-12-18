@@ -238,9 +238,9 @@ const RELATED = [
  ["ten lokál","ten instrumentál","ten pád"],
  ["nad","nad + ?","pod + ?","nad + …","pod + …","nad řekou","pod mostem"],
  ["před + ?","za + ?","před + …","za + …","před domem","za domem"],
- // the Kombinace drill (drill.js) practises the same rule as each preposition card in Pády
- ["v + ?","v + …"],["na + ?","na + …"],["o + ?","o + …"],["po + ?","po + …"],["mezi + ?","mezi + …"],
  ["na řece","o řece","Vidím řeku."],
  ["v ruce","v Americe"],
- ["víc + ?","mnoho + ?","víc kombinací","mnoho kombinací","s více kombinacemi","s mnoha kombinacemi"],
+ // Stavba vět (sentences.js) practises the same rule as these Pády cards
+ ["v + ?","v + …"],["na + ?","na + …"],["o + ?","o + …"],["po + ?","po + …"],["mezi + ?","mezi + …"],
+ ["víc + ?","mnoho + ?","víc, mnoho + …","s mnoha + …","víc kombinací","mnoho kombinací","s více kombinacemi","s mnoha kombinacemi"],
 ];

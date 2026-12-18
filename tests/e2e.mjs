@@ -113,21 +113,27 @@ try {
     assert.deepEqual(await ls("stats"), backup.stats);
   });
 
-  await check("a Kombinace round asks preposition + noun, keeps the noun through a flip and a reload, and schedules one side per preposition", async () => {
-    await page.evaluate(() => localStorage.setItem("sel", JSON.stringify(["kombinace"])));
+  await check("a Stavba vět round: tap a form per gap, the question survives a reload, Další grades it, one side per rule", async () => {
+    await page.evaluate(() => localStorage.setItem("sel", JSON.stringify(["vety"])));
     await page.reload();
     await page.locator("#go").click();
-    const front = await page.locator("#card .front").innerText();
-    assert.match(front, /^\S+ \+ /);
+    const prompt = await page.locator("#card .prompt").innerText();
+    assert.equal(await page.locator("#actions").evaluate(e => getComputedStyle(e).visibility), "hidden"); // keeps its space until answered
     await page.reload();
-    assert.equal(await page.locator("#card .front").innerText(), front); // same question after a reload
-    await page.locator("#card").click();
-    assert.equal(await page.locator("#card .front").innerText(), front); // and after the flip
-    assert.match(await page.locator("#card .note").innerText(), /^(lokál|instrumentál) · /);
-    await page.locator("#know").click();
-    const st = await ls("stats"), keys = Object.keys(st).filter(k => k.startsWith("kombinace|"));
+    assert.equal(await page.locator("#card .prompt").innerText(), prompt); // same question after a reload
+    await page.locator("#card").click(); // tapping the card doesn't reveal anything
+    assert.equal(await page.locator("#card .back").count(), 0);
+    while (await page.locator(".tile").count()) await page.locator(".tile").first().click();
+    assert.equal(await page.locator("#next").isVisible(), true);
+    assert.equal(await page.locator("#know").isVisible(), false);
+    const right = await page.locator("#card .wrong").count() === 0;
+    await page.locator("#next").click();
+    const st = await ls("stats"), keys = Object.keys(st).filter(k => k.startsWith("vety|"));
     assert.equal(keys.length, 1);
-    assert.match(keys[0], /^kombinace\|\S+ \+ …#r$/);
+    assert.equal(st[keys[0]].w, right ? 0 : 1);
+    await page.locator("#undo").click(); // undo asks the same question again
+    assert.equal(await page.locator("#card .prompt").innerText(), prompt);
+    assert.ok(await page.locator(".tile").count() >= 2);
     await page.locator("#end").click(); await page.locator("#end").click();
     await page.evaluate(() => localStorage.setItem("sel", JSON.stringify(["l2"])));
   });
